@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecipeBook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home" aria-label="RecipeBook home">
+      <span class="logo-icon">🍽</span>
+      <span class="logo-text">RecipeBook</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#favorites" class="nav-link" id="favoritesLink">Favorites</a>
+      <button class="nav-link nav-button" id="openShopping" type="button">Shopping List</button>
+    </nav>
+
+    <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Cook, save, shop</p>
+        <h1>Your personal recipe book for everyday meals.</h1>
+        <p class="hero-copy">Add your own dishes, search by ingredient, save favorites, and build a shopping list in one clean app.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="addRecipeHero" type="button">Add Recipe</button>
+          <a class="btn btn-secondary" href="#recipes">Browse Recipes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" id="recipes" aria-label="Recipe tools">
+      <label class="search-wrap">
+        <span>Search</span>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search recipes, cuisine, or ingredients">
+      </label>
+
+      <label class="select-wrap">
+        <span>Category</span>
+        <select id="categoryFilter" class="category-select">
+          <option value="all">All categories</option>
+          <option value="breakfast">Breakfast</option>
+          <option value="dinner">Dinner</option>
+          <option value="snack">Snack</option>
+          <option value="dessert">Dessert</option>
+        </select>
+      </label>
+
+      <button class="btn btn-primary toolbar-add" id="addRecipeBtn" type="button">Add Recipe</button>
+    </section>
+
+    <section class="status-row" aria-live="polite">
+      <h2 id="recipeHeading">All Recipes</h2>
+      <p id="recipeCount"></p>
+    </section>
+
+    <section class="recipe-grid" id="recipeGrid" aria-label="Recipes"></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <section class="modal" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-header">
+      <h2 id="modalTitle">Add a Recipe</h2>
+      <button class="icon-btn" id="closeModal" type="button" aria-label="Close add recipe form">×</button>
+    </div>
+
+    <form id="recipeForm" class="recipe-form">
+      <label>
+        Recipe name
+        <input type="text" id="recipeName" placeholder="e.g. Jollof Rice" required>
+      </label>
+
+      <div class="form-row">
+        <label>
+          Category
+          <select id="recipeCategory">
+            <option value="breakfast">Breakfast</option>
+            <option value="dinner">Dinner</option>
+            <option value="snack">Snack</option>
+            <option value="dessert">Dessert</option>
+          </select>
+        </label>
+
+        <label>
+          Emoji
+          <input type="text" id="recipeEmoji" maxlength="4" placeholder="🍲">
+        </label>
+      </div>
+
+      <label>
+        Cuisine
+        <input type="text" id="recipeCuisine" placeholder="e.g. Nigerian">
+      </label>
+
+      <label>
+        Ingredients
+        <textarea id="recipeIngredients" rows="5" placeholder="Rice&#10;Tomatoes&#10;Onions" required></textarea>
+      </label>
+
+      <label>
+        Instructions
+        <textarea id="recipeInstructions" rows="4" placeholder="Write the cooking steps"></textarea>
+      </label>
+
+      <button class="btn btn-primary" type="submit">Save Recipe</button>
+    </form>
+  </section>
+
+  <aside class="shopping-panel" id="shoppingPanel" aria-label="Shopping list" aria-hidden="true">
+    <div class="shopping-header">
+      <div>
+        <p class="eyebrow">Shopping List</p>
+        <h2 id="shoppingTitle">Choose a recipe</h2>
+      </div>
+      <button class="icon-btn" id="closeShopping" type="button" aria-label="Close shopping list">×</button>
+    </div>
+    <div id="shoppingItems" class="shopping-items">
+      <p class="empty-text">Click Shop on any recipe to create a list.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
